@@ -1,0 +1,18 @@
+# Large forcing inputs, staged daily database, archives, checkpoints, and caches
+inputs/
+outputs/cache/
+outputs/folds/
+outputs/daily_timeseries_1980_2024/
+outputs/evaluation/hobo_lakes_fold_series/
+outputs/evaluation/oof_predictions_all_folds.csv
+outputs/evaluation/stage2_reanalysis_eval_points.csv
+*.tar.gz
+*.tar.xz
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.log

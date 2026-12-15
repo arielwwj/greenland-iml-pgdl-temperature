@@ -1,0 +1,595 @@
+{
+  "model_name": "WP3_PGDL_N4_YearFold_TwoStage_Clean",
+  "config": {
+    "model_name": "WP3_PGDL_N4_YearFold_TwoStage_Clean",
+    "variant": "N4",
+    "start_date": "1980-01-01",
+    "end_date": "2024-12-31",
+    "spinup_days": 366,
+    "window_size": 60,
+    "n_folds": 5,
+    "split_scheme": "interleaved_year_modulo_5_sealed_test_85_15_nontest_val",
+    "nontest_val_fraction": 0.15,
+    "early_stop_metric": "val_raw_rmse",
+    "min_epochs": 15,
+    "seed": 42,
+    "batch_size": 64,
+    "num_epochs": 120,
+    "early_stop_patience": 15,
+    "lr": 0.001,
+    "weight_decay": 5e-05,
+    "lr_factor": 0.5,
+    "lr_patience": 6,
+    "min_lr": 1e-05,
+    "hidden_size": 128,
+    "dropout": 0.3,
+    "emb_dim": 8,
+    "static_branch_scale": 1.0,
+    "use_embedding": true,
+    "lstm_static": true,
+    "lambda_phys": 0.05,
+    "phys_err_scale_C": 2.0,
+    "summer_alpha": 0.5,
+    "summer_t0_C": 6.0,
+    "summer_scale_C": 3.0,
+    "delta_huber_C": 1.0,
+    "qc": {
+      "min_abs_temp_C": -25.0,
+      "max_abs_temp_C": 20.0,
+      "max_abs_obs_minus_phys_C": 15.0,
+      "min_landsat_obs_per_lake": 10
+    },
+    "month_bias": {
+      "min_month_obs": 3,
+      "min_annual_obs": 5
+    },
+    "physical_postprocess": {
+      "subfreezing_ts_threshold_C": -0.05,
+      "winter_foehn_months": [
+        11,
+        12,
+        1,
+        2,
+        3,
+        4
+      ],
+      "winter_foehn_min_hi_m": 0.15,
+      "open_water_floor_C": 0.0
+    },
+    "stage2_reanalysis": {
+      "doy_start": 121,
+      "doy_end": 304,
+      "obs_min_C": -2.0,
+      "obs_max_C": 20.0,
+      "min_obs_time_kernel": 8,
+      "time_sigma_days": 14.0,
+      "time_lambda": 2.0
+    }
+  },
+  "data_scope": {
+    "start_date": "1980-01-01",
+    "end_date": "2024-12-31",
+    "n_days": 16437,
+    "n_lakes_extracted": 575,
+    "n_lakes_modeled": 468,
+    "static_features": [
+      "Lat",
+      "Lon",
+      "Area",
+      "Perimeter",
+      "Elevation",
+      "Volume",
+      "Depth",
+      "V_mean"
+    ],
+    "dropped_id_cols": [
+      "LakeID"
+    ],
+    "n_time_features": 26
+  },
+  "bugs_fixed_and_improvements": [
+    "1. Exact forcing filename mapping (fixes legacy 'tp' substring in '_output.csv' overwriting PREC with SNOWMELT and zeroing RUNOFF/Qadv_w).",
+    "2. Native SI precipitation unit preserved (RACMO2.3p2 precip is kg m-2 s-1; removed erroneous /86400 division while keeping /86400 for runoff in mm w.e. day-1).",
+    "3. Removed 1979 backward-fill and future OBS_C initialization leakage; strictly 1980-01-01..2024-12-31 with meteorological init and 1-year cyclic 1980 spin-up.",
+    "4. Enforced thermodynamic bounds on sub-freezing ice cover and Nov-Apr winter foehn events, eliminating non-physical winter positive temperatures (0 anomalies).",
+    "5. Fixed yearfold early-stopping underfitting (monitors val_raw_RMSE on 85/15 non-test split with sealed test years year%5==k and min_epochs=15).",
+    "6. Streamlined two-stage architecture: Stage 1 5-fold PGDL ensemble + Stage 2 +/-14 d melt-season Landsat reanalysis with LOSO CV (removed redundant Huber+DOY intermediate step)."
+  ],
+  "oof_evaluation": {
+    "folds": [
+      {
+        "fold": 0,
+        "seed": 42,
+        "best_epoch": 46,
+        "best_val_raw_rmse": 1.1020030553142812,
+        "nontest_years": [
+          1999,
+          2001,
+          2002,
+          2003,
+          2004,
+          2006,
+          2007,
+          2008,
+          2009,
+          2011,
+          2012,
+          2013,
+          2014,
+          2016,
+          2017,
+          2018,
+          2019,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "test_years": [
+          2000,
+          2005,
+          2010,
+          2015,
+          2020
+        ],
+        "n_fit": 25421,
+        "n_val": 4486,
+        "n_test": 6330,
+        "fit_raw": {
+          "R2": 0.9399955172588242,
+          "RMSE": 0.6380811442616516,
+          "MAE": 0.43031482651581987,
+          "Bias": -0.04932001796390583,
+          "N": 25421
+        },
+        "val_raw": {
+          "R2": 0.8176715452064661,
+          "RMSE": 1.1020030553142812,
+          "MAE": 0.7429753080323718,
+          "Bias": -0.0486194114438091,
+          "N": 4486
+        },
+        "test_phys": {
+          "R2": -4.520568733467074,
+          "RMSE": 5.7469304823445695,
+          "MAE": 5.129319254057589,
+          "Bias": 4.667999112174613,
+          "N": 6330
+        },
+        "test_raw": {
+          "R2": 0.6433804911334433,
+          "RMSE": 1.4606514084356663,
+          "MAE": 1.043394739293191,
+          "Bias": -0.09457875706472818,
+          "N": 6330
+        },
+        "test_with_month_bias": {
+          "R2": 0.6509507427402696,
+          "RMSE": 1.4450650324125554,
+          "MAE": 1.0348448364998681,
+          "Bias": -0.04328471555862801,
+          "N": 6330
+        },
+        "runtime_min": 4.559196289380392
+      },
+      {
+        "fold": 1,
+        "seed": 43,
+        "best_epoch": 53,
+        "best_val_raw_rmse": 1.0924033276431127,
+        "nontest_years": [
+          1999,
+          2000,
+          2002,
+          2003,
+          2004,
+          2005,
+          2007,
+          2008,
+          2009,
+          2010,
+          2012,
+          2013,
+          2014,
+          2015,
+          2017,
+          2018,
+          2019,
+          2020,
+          2022,
+          2023,
+          2024
+        ],
+        "test_years": [
+          2001,
+          2006,
+          2011,
+          2016,
+          2021
+        ],
+        "n_fit": 25276,
+        "n_val": 4461,
+        "n_test": 6500,
+        "fit_raw": {
+          "R2": 0.9521682239530301,
+          "RMSE": 0.5605609787918546,
+          "MAE": 0.3804237142262078,
+          "Bias": 0.011214474379085465,
+          "N": 25276
+        },
+        "val_raw": {
+          "R2": 0.8151317031851606,
+          "RMSE": 1.0924033276431127,
+          "MAE": 0.7412837697262964,
+          "Bias": 0.03196402004792805,
+          "N": 4461
+        },
+        "test_phys": {
+          "R2": -4.385513580729739,
+          "RMSE": 6.137955742677037,
+          "MAE": 5.532366462058925,
+          "Bias": 5.289953359960543,
+          "N": 6500
+        },
+        "test_raw": {
+          "R2": 0.6493803888850902,
+          "RMSE": 1.5661317419424203,
+          "MAE": 1.1267621535081416,
+          "Bias": -0.2826918734166986,
+          "N": 6500
+        },
+        "test_with_month_bias": {
+          "R2": 0.6545829244810237,
+          "RMSE": 1.5544690925473352,
+          "MAE": 1.1248007470722492,
+          "Bias": -0.29290133841864446,
+          "N": 6500
+        },
+        "runtime_min": 4.651401829719544
+      },
+      {
+        "fold": 2,
+        "seed": 44,
+        "best_epoch": 56,
+        "best_val_raw_rmse": 1.069979096415288,
+        "nontest_years": [
+          1999,
+          2000,
+          2001,
+          2003,
+          2004,
+          2005,
+          2006,
+          2008,
+          2009,
+          2010,
+          2011,
+          2013,
+          2014,
+          2015,
+          2016,
+          2018,
+          2019,
+          2020,
+          2021,
+          2023,
+          2024
+        ],
+        "test_years": [
+          2002,
+          2007,
+          2012,
+          2017,
+          2022
+        ],
+        "n_fit": 24270,
+        "n_val": 4283,
+        "n_test": 7684,
+        "fit_raw": {
+          "R2": 0.9546285854908607,
+          "RMSE": 0.5512908648452368,
+          "MAE": 0.3715208245217001,
+          "Bias": -0.03565472744811884,
+          "N": 24270
+        },
+        "val_raw": {
+          "R2": 0.8274903307390906,
+          "RMSE": 1.069979096415288,
+          "MAE": 0.7287767716941285,
+          "Bias": -0.016616044360303873,
+          "N": 4283
+        },
+        "test_phys": {
+          "R2": -4.3595895959867335,
+          "RMSE": 5.852113379658679,
+          "MAE": 5.232065816305955,
+          "Bias": 4.933619164899373,
+          "N": 7684
+        },
+        "test_raw": {
+          "R2": 0.6551165859152872,
+          "RMSE": 1.48450996922022,
+          "MAE": 1.056027152209338,
+          "Bias": -0.10642003656694891,
+          "N": 7684
+        },
+        "test_with_month_bias": {
+          "R2": 0.6632968556056547,
+          "RMSE": 1.4667988135813352,
+          "MAE": 1.0515805487530576,
+          "Bias": -0.06995525562993055,
+          "N": 7684
+        },
+        "runtime_min": 5.3504028956095375
+      },
+      {
+        "fold": 3,
+        "seed": 45,
+        "best_epoch": 26,
+        "best_val_raw_rmse": 1.1043237006090076,
+        "nontest_years": [
+          1999,
+          2000,
+          2001,
+          2002,
+          2004,
+          2005,
+          2006,
+          2007,
+          2009,
+          2010,
+          2011,
+          2012,
+          2014,
+          2015,
+          2016,
+          2017,
+          2019,
+          2020,
+          2021,
+          2022,
+          2024
+        ],
+        "test_years": [
+          2003,
+          2008,
+          2013,
+          2018,
+          2023
+        ],
+        "n_fit": 25373,
+        "n_val": 4478,
+        "n_test": 6386,
+        "fit_raw": {
+          "R2": 0.8917056911701888,
+          "RMSE": 0.8397920166002665,
+          "MAE": 0.5558953013097744,
+          "Bias": 0.018356121485965035,
+          "N": 25373
+        },
+        "val_raw": {
+          "R2": 0.8150278896254947,
+          "RMSE": 1.1043237006090076,
+          "MAE": 0.7573657781830434,
+          "Bias": 0.013898724483818152,
+          "N": 4478
+        },
+        "test_phys": {
+          "R2": -4.695442515113385,
+          "RMSE": 6.378148726298457,
+          "MAE": 5.833903321669025,
+          "Bias": 5.62325480450121,
+          "N": 6386
+        },
+        "test_raw": {
+          "R2": 0.685988337915453,
+          "RMSE": 1.4976274593435779,
+          "MAE": 1.0554151527203672,
+          "Bias": 0.1256298491345234,
+          "N": 6386
+        },
+        "test_with_month_bias": {
+          "R2": 0.6948117285737778,
+          "RMSE": 1.4764366770710837,
+          "MAE": 1.0461242657890168,
+          "Bias": 0.11429342749225906,
+          "N": 6386
+        },
+        "runtime_min": 3.777448817094167
+      },
+      {
+        "fold": 4,
+        "seed": 46,
+        "best_epoch": 42,
+        "best_val_raw_rmse": 1.090729682287705,
+        "nontest_years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2005,
+          2006,
+          2007,
+          2008,
+          2010,
+          2011,
+          2012,
+          2013,
+          2015,
+          2016,
+          2017,
+          2018,
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "test_years": [
+          1999,
+          2004,
+          2009,
+          2014,
+          2019,
+          2024
+        ],
+        "n_fit": 22865,
+        "n_val": 4035,
+        "n_test": 9337,
+        "fit_raw": {
+          "R2": 0.9318959610006887,
+          "RMSE": 0.6725246310356414,
+          "MAE": 0.4431872785037151,
+          "Bias": -0.012293949907245092,
+          "N": 22865
+        },
+        "val_raw": {
+          "R2": 0.8190696385736542,
+          "RMSE": 1.090729682287705,
+          "MAE": 0.7248993695316585,
+          "Bias": -0.024980111818880654,
+          "N": 4035
+        },
+        "test_phys": {
+          "R2": -5.187361954941196,
+          "RMSE": 6.403360890419256,
+          "MAE": 5.824034072208582,
+          "Bias": 5.585118751046479,
+          "N": 9337
+        },
+        "test_raw": {
+          "R2": 0.6069792896825903,
+          "RMSE": 1.6138491430739625,
+          "MAE": 1.1931737049501614,
+          "Bias": -0.29698270257281917,
+          "N": 9337
+        },
+        "test_with_month_bias": {
+          "R2": 0.6066555354532057,
+          "RMSE": 1.6145137173759274,
+          "MAE": 1.197073680802484,
+          "Bias": -0.28504523857840064,
+          "N": 9337
+        },
+        "runtime_min": 3.1957043608029685
+      }
+    ],
+    "pooled_phys_baseline": {
+      "R2": -4.656661570675277,
+      "RMSE": 6.125633618259251,
+      "MAE": 5.526574477976997,
+      "Bias": 5.24053922352737,
+      "N": 36237
+    },
+    "pooled_stage1_pgdl_raw": {
+      "R2": 0.6462931533476819,
+      "RMSE": 1.531766801282441,
+      "MAE": 1.10173853750303,
+      "Bias": -0.14417770642597488,
+      "N": 36237
+    },
+    "pooled_stage1_pgdl_final": {
+      "R2": 0.6551135329168108,
+      "RMSE": 1.5125474095639169,
+      "MAE": 1.0893155123025604,
+      "Bias": -0.08620540168506552,
+      "N": 36237
+    },
+    "by_subset": {
+      "1980_2015": {
+        "pgdl": {
+          "R2": 0.6388383286650456,
+          "RMSE": 1.4534059904146304,
+          "MAE": 1.0374908051458964,
+          "Bias": 0.08082901177014733,
+          "N": 16218
+        }
+      },
+      "2016_2024": {
+        "pgdl": {
+          "R2": 0.6649572707456658,
+          "RMSE": 1.5588153184532278,
+          "MAE": 1.131300281804872,
+          "Bias": -0.2215250538863065,
+          "N": 20019
+        }
+      },
+      "year_2024_only_fold4": {
+        "pgdl": {
+          "R2": 0.6482742854771962,
+          "RMSE": 1.5137764248950591,
+          "MAE": 1.1440001061434768,
+          "Bias": -0.18451849321884342,
+          "N": 3719
+        }
+      },
+      "obs_ge_8C": {
+        "pgdl": {
+          "R2": -3.360498304467156,
+          "RMSE": 3.195570090155683,
+          "MAE": 2.5403118884034543,
+          "Bias": -2.2318630384362463,
+          "N": 2110
+        }
+      },
+      "obs_ge_10C": {
+        "pgdl": {
+          "R2": -9.905525373341277,
+          "RMSE": 4.031030470150792,
+          "MAE": 3.2629503299628198,
+          "Bias": -3.0995381881690625,
+          "N": 751
+        }
+      }
+    },
+    "per_lake_summary": {
+      "n_lakes": 468,
+      "median_R2_PGDL": 0.3903425135870854,
+      "median_RMSE_PGDL_C": 1.1943100128455737,
+      "median_MAE_PGDL_C": 0.950335306668085,
+      "iqr_RMSE_PGDL_C": [
+        0.909645629234648,
+        1.5638691446678803
+      ]
+    }
+  },
+  "database_and_reanalysis": {
+    "n_lakes_simulated": 468,
+    "date_start": "1980-01-01",
+    "date_end": "2024-12-31",
+    "n_days_per_lake": 16437,
+    "ensemble_stage1_pgdl_full": {
+      "R2": 0.9190103411511925,
+      "RMSE": 0.7245708233770264,
+      "MAE": 0.5078403673537234,
+      "Bias": -0.00916861425088652,
+      "N": 36096
+    },
+    "ensemble_stage2_reanalysis_loso": {
+      "R2": 0.9297807156738307,
+      "RMSE": 0.6746744392000865,
+      "MAE": 0.4738208241355075,
+      "Bias": 0.013174695511543207,
+      "N": 36096
+    },
+    "ensemble_stage2_reanalysis_full": {
+      "R2": 0.9558378132393102,
+      "RMSE": 0.5350462719126773,
+      "MAE": 0.37630199339713666,
+      "Bias": 0.014306906999688822,
+      "N": 36096
+    },
+    "per_lake_stage2_summary": {
+      "n_lakes": 468,
+      "mean_R2_stage2": 0.873475587311797,
+      "median_R2_stage2": 0.9130785047645648,
+      "mean_RMSE_stage2_C": 0.48922984664227354,
+      "median_RMSE_stage2_C": 0.45565700549200194,
+      "mean_MAE_stage2_C": 0.36805964717303913,
+      "median_MAE_stage2_C": 0.3382087157070731
+    },
+    "total_winter_ice_days_nov_apr": 1363921,
+    "winter_ice_days_gt_0.05C_pgdl": 0,
+    "winter_ice_days_gt_0.05C_reanalysis": 0,
+    "stage2_runtime_sec": 41.39445734024048
+  }
+}

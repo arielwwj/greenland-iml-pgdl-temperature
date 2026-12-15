@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this model code, please cite it using these metadata."
+type: software
+title: "Greenland Ice-Marginal Lake Temperature PGDL Model"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: MIT
+authors:
+  - family-names: Wang
+    given-names: Weijia
+    affiliation: Bangor University
+    email: weijia.wang@bangor.ac.uk
+  - family-names: Woolway
+    given-names: Iestyn
+    affiliation: Bangor University
+    email: iestyn.woolway@bangor.ac.uk
+  - family-names: Rippin
+    given-names: David
+    affiliation: University of York
+    email: david.rippin@york.ac.uk
+  - family-names: Tuckett
+    given-names: Peter A.
+    affiliation: Imperial College London
+    email: p.tuckett@imperial.ac.uk
+  - family-names: Quincey
+    given-names: Duncan
+    affiliation: University of Leeds
+    email: d.j.quincey@leeds.ac.uk
+  - family-names: Merchant
+    given-names: Christopher
+    affiliation: University of Reading
+    email: c.j.merchant@reading.ac.uk
+  - family-names: Carrea
+    given-names: Laura
+    affiliation: University of Reading
+    email: l.carrea@reading.ac.uk
+  - family-names: McCarroll
+    given-names: Niall
+    affiliation: University of Reading
+    email: n.f.mccarroll@reading.ac.uk
+abstract: >
+  Physics-Guided Deep Learning (PGDL) framework coupling a two-layer freshwater
+  and dynamic lake-ice 0D energy balance solver with a 5-fold residual LSTM and
+  melt-season Landsat temporal kernel reanalysis for daily surface temperature
+  reconstruction of 468 Greenland ice-marginal lakes (1980-2024). Supported by
+  NERC Grant NE/X013537/1.
+keywords:
+  - Greenland
+  - ice-marginal lakes
+  - lake surface water temperature
+  - physics-guided deep learning
+  - RACMO2.3p2
+  - Landsat
+  - NERC

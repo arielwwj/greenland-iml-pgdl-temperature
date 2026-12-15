@@ -1,0 +1,51 @@
+{
+  "title": "Greenland Ice-Marginal Lake Temperature PGDL Model",
+  "description": "Physics-Guided Deep Learning (PGDL) framework coupling a two-layer freshwater and dynamic lake-ice 0D energy balance solver with a 5-fold residual LSTM and melt-season Landsat temporal kernel reanalysis for daily surface temperature reconstruction of 468 Greenland ice-marginal lakes (1980-2024).",
+  "upload_type": "software",
+  "license": "MIT",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Wang, Weijia",
+      "affiliation": "Bangor University"
+    },
+    {
+      "name": "Woolway, Iestyn",
+      "affiliation": "Bangor University"
+    },
+    {
+      "name": "Rippin, David",
+      "affiliation": "University of York"
+    },
+    {
+      "name": "Tuckett, Peter A.",
+      "affiliation": "Imperial College London"
+    },
+    {
+      "name": "Quincey, Duncan",
+      "affiliation": "University of Leeds"
+    },
+    {
+      "name": "Merchant, Christopher",
+      "affiliation": "University of Reading"
+    },
+    {
+      "name": "Carrea, Laura",
+      "affiliation": "University of Reading"
+    },
+    {
+      "name": "McCarroll, Niall",
+      "affiliation": "University of Reading"
+    }
+  ],
+  "keywords": [
+    "Greenland",
+    "ice-marginal lakes",
+    "lake surface water temperature",
+    "physics-guided deep learning",
+    "RACMO2.3p2",
+    "Landsat",
+    "NERC"
+  ],
+  "notes": "Funded by the Natural Environment Research Council (NERC), Grant NE/X013537/1. Code, configuration, figures, and evaluation metadata archive only; simulated daily lake temperature datasets are managed separately per NERC EIDC policy."
+}

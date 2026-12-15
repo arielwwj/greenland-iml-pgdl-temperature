@@ -1,0 +1,59 @@
+{
+  "model_name": "WP3_PGDL_N4_YearFold_TwoStage_Clean",
+  "variant": "N4",
+  "start_date": "1980-01-01",
+  "end_date": "2024-12-31",
+  "spinup_days": 366,
+  "window_size": 60,
+  "n_folds": 5,
+  "split_scheme": "interleaved_year_modulo_5_sealed_test_85_15_nontest_val",
+  "nontest_val_fraction": 0.15,
+  "early_stop_metric": "val_raw_rmse",
+  "min_epochs": 15,
+  "seed": 42,
+  "batch_size": 64,
+  "num_epochs": 120,
+  "early_stop_patience": 15,
+  "lr": 0.001,
+  "weight_decay": 5e-05,
+  "lr_factor": 0.5,
+  "lr_patience": 6,
+  "min_lr": 1e-05,
+  "hidden_size": 128,
+  "dropout": 0.3,
+  "emb_dim": 8,
+  "static_branch_scale": 1.0,
+  "use_embedding": true,
+  "lstm_static": true,
+  "lambda_phys": 0.05,
+  "phys_err_scale_C": 2.0,
+  "summer_alpha": 0.5,
+  "summer_t0_C": 6.0,
+  "summer_scale_C": 3.0,
+  "delta_huber_C": 1.0,
+  "qc": {
+    "min_abs_temp_C": -25.0,
+    "max_abs_temp_C": 20.0,
+    "max_abs_obs_minus_phys_C": 15.0,
+    "min_landsat_obs_per_lake": 10
+  },
+  "month_bias": {
+    "min_month_obs": 3,
+    "min_annual_obs": 5
+  },
+  "physical_postprocess": {
+    "subfreezing_ts_threshold_C": -0.05,
+    "winter_foehn_months": [11, 12, 1, 2, 3, 4],
+    "winter_foehn_min_hi_m": 0.15,
+    "open_water_floor_C": 0.0
+  },
+  "stage2_reanalysis": {
+    "doy_start": 121,
+    "doy_end": 304,
+    "obs_min_C": -2.0,
+    "obs_max_C": 20.0,
+    "min_obs_time_kernel": 8,
+    "time_sigma_days": 14.0,
+    "time_lambda": 2.0
+  }
+}
