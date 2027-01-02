@@ -1,6 +1,6 @@
 {
   "title": "Greenland Ice-Marginal Lake Temperature PGDL Model",
-  "description": "Physics-Guided Deep Learning (PGDL) framework coupling a two-layer freshwater and dynamic lake-ice 0D energy balance solver with a 5-fold residual LSTM and melt-season Landsat temporal kernel reanalysis for daily surface temperature reconstruction of 468 Greenland ice-marginal lakes (1980-2024).",
+  "description": "Process-Guided Deep Learning (PGDL) framework coupling a two-layer freshwater and dynamic lake-ice 0D energy balance solver with a 5-fold residual LSTM and melt-season Landsat temporal kernel reanalysis for daily surface temperature reconstruction of 468 Greenland ice-marginal lakes (1980-2024).",
   "upload_type": "software",
   "license": "MIT",
   "access_right": "open",
@@ -42,7 +42,7 @@
     "Greenland",
     "ice-marginal lakes",
     "lake surface water temperature",
-    "physics-guided deep learning",
+    "process-guided deep learning",
     "RACMO2.3p2",
     "Landsat",
     "NERC"

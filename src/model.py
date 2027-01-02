@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Residual Physics-Guided Deep Learning (PGDL) LSTM architecture and loss."""
+"""Residual Process-Guided Deep Learning (PGDL) LSTM architecture and loss."""
 from __future__ import annotations
 
 import numpy as np

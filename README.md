@@ -1,6 +1,6 @@
 # Greenland Ice-Marginal Lake Temperature PGDL Model
 
-Physics-Guided Deep Learning (PGDL) framework for daily surface water temperature reconstruction across 468 Greenland ice-marginal lakes (`1980–2024`). It couples a two-layer freshwater and dynamic lake-ice 0D energy balance model with a 5-fold residual LSTM (Stage 1) and melt-season (`DOY 121–304`) `±14 d` Landsat temporal kernel assimilation (Stage 2).
+Process-Guided Deep Learning (PGDL) framework for daily surface water temperature reconstruction across 468 Greenland ice-marginal lakes (`1980–2024`). It couples a two-layer freshwater and dynamic lake-ice 0D energy balance model with a 5-fold residual LSTM (Stage 1) and melt-season (`DOY 121–304`) `±14 d` Landsat temporal kernel assimilation (Stage 2).
 
 ## Model Workflow
 

@@ -39,7 +39,7 @@ authors:
     affiliation: University of Reading
     email: n.f.mccarroll@reading.ac.uk
 abstract: >
-  Physics-Guided Deep Learning (PGDL) framework coupling a two-layer freshwater
+  Process-Guided Deep Learning (PGDL) framework coupling a two-layer freshwater
   and dynamic lake-ice 0D energy balance solver with a 5-fold residual LSTM and
   melt-season Landsat temporal kernel reanalysis for daily surface temperature
   reconstruction of 468 Greenland ice-marginal lakes (1980-2024). Supported by
@@ -48,7 +48,7 @@ keywords:
   - Greenland
   - ice-marginal lakes
   - lake surface water temperature
-  - physics-guided deep learning
+  - process-guided deep learning
   - RACMO2.3p2
   - Landsat
   - NERC
